@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-musubi
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.musubicovenantceremony.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-musubi")
+  (:iri-base "https://itonami.cloud/ns/musubi-covenant-ceremony#")
+
+  (class :musubi-covenant-ceremony/CeremonyPerformance
+    (:extends [:kotoba/Resource])
+    (:implements [:musubi-covenant-ceremony/DomainGovernedArtifact])
+    (:primary-key :musubi-covenant-ceremony/entityId)
+    (:required [:musubi-covenant-ceremony/entityId :musubi-covenant-ceremony/ceremonyCategory :musubi-covenant-ceremony/performanceTimestamp :musubi-covenant-ceremony/consentObtained :musubi-covenant-ceremony/officiatingActorDid :musubi-covenant-ceremony/seasonalWindow])
+    (:invariant "A CeremonyPerformance must have consentObtained=true before any attestation may be submitted; no clergy class may be created and attendance")
+    (:meaning "Ceremony lifecycle state machine"))
+
+  (class :musubi-covenant-ceremony/CeremonyAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:musubi-covenant-ceremony/DomainGovernedArtifact])
+    (:primary-key :musubi-covenant-ceremony/entityId)
+    (:required [:musubi-covenant-ceremony/entityId :musubi-covenant-ceremony/attestationType :musubi-covenant-ceremony/signerDid :musubi-covenant-ceremony/signedAt :musubi-covenant-ceremony/lexiconVersion :musubi-covenant-ceremony/verified])
+    (:invariant "Attestations must form a verified chain where each signerDid is distinct from the officiatingActorDid and all attestations reference the sam")
+    (:meaning "Attestation integrity and ordering"))
+
+  (class :musubi-covenant-ceremony/SeasonalCeremonyCalendar
+    (:extends [:kotoba/Resource])
+    (:implements [:musubi-covenant-ceremony/DomainGovernedArtifact])
+    (:primary-key :musubi-covenant-ceremony/entityId)
+    (:required [:musubi-covenant-ceremony/entityId :musubi-covenant-ceremony/seasonName :musubi-covenant-ceremony/windowStart :musubi-covenant-ceremony/windowEnd :musubi-covenant-ceremony/eligibleCeremonies :musubi-covenant-ceremony/capacityLimit])
+    (:invariant "A CeremonyPerformance's performanceTimestamp must fall within the windowStart and windowEnd of its linked SeasonalCeremonyCalendar, and the")
+    (:meaning "Calendar window enforcement"))
+
+  (class :musubi-covenant-ceremony/SilenMusubiReview
+    (:extends [:kotoba/Resource])
+    (:implements [:musubi-covenant-ceremony/DomainGovernedArtifact])
+    (:primary-key :musubi-covenant-ceremony/entityId)
+    (:required [:musubi-covenant-ceremony/entityId :musubi-covenant-ceremony/reviewStatus :musubi-covenant-ceremony/reviewerDid :musubi-covenant-ceremony/reviewTimestamp :musubi-covenant-ceremony/charterCompliant :musubi-covenant-ceremony/findingsSummary])
+    (:invariant "A CeremonyRecognition cannot be granted unless a corresponding SilenMusubiReview exists with reviewStatus=approved and charterCompliant=true")
+    (:meaning "Governance review gating"))
+
+  (class :musubi-covenant-ceremony/CeremonyRecognition
+    (:extends [:kotoba/Resource])
+    (:implements [:musubi-covenant-ceremony/DomainGovernedArtifact])
+    (:primary-key :musubi-covenant-ceremony/entityId)
+    (:required [:musubi-covenant-ceremony/entityId :musubi-covenant-ceremony/recognitionLevel :musubi-covenant-ceremony/recognizedAt :musubi-covenant-ceremony/recognitionBasis :musubi-covenant-ceremony/registrySeed :musubi-covenant-ceremony/active])
+    (:invariant "A SocialPost may only transition to published state when its relatedCeremonyId references a CeremonyPerformance with consentObtained=true an")
+    (:meaning "Social post state machine integrity"))
+
+  (class :musubi-covenant-ceremony/SocialPost
+    (:extends [:kotoba/Resource])
+    (:implements [:musubi-covenant-ceremony/DomainGovernedArtifact])
+    (:primary-key :musubi-covenant-ceremony/entityId)
+    (:required [:musubi-covenant-ceremony/entityId :musubi-covenant-ceremony/postState :musubi-covenant-ceremony/contentHash :musubi-covenant-ceremony/publishedAt :musubi-covenant-ceremony/relatedCeremonyId :musubi-covenant-ceremony/visibilityScope])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A social communication artifact within the musubi substrate, managed via the social cell state machine for community-facing ceremony announcements."))
+
+  (relation :musubi-covenant-ceremony/ceremonyHasAttestations
+    (:from :musubi-covenant-ceremony/CeremonyPerformance)
+    (:to :musubi-covenant-ceremony/CeremonyAttestation)
+    (:foreign-key :musubi-covenant-ceremony/entityId))
+
+  (relation :musubi-covenant-ceremony/ceremonyScheduledIn
+    (:from :musubi-covenant-ceremony/CeremonyPerformance)
+    (:to :musubi-covenant-ceremony/SeasonalCeremonyCalendar)
+    (:foreign-key :musubi-covenant-ceremony/entityId))
+
+  (relation :musubi-covenant-ceremony/ceremonyReviewedBy
+    (:from :musubi-covenant-ceremony/CeremonyPerformance)
+    (:to :musubi-covenant-ceremony/SilenMusubiReview)
+    (:foreign-key :musubi-covenant-ceremony/entityId))
+
+  (relation :musubi-covenant-ceremony/ceremonyRecognizedAs
+    (:from :musubi-covenant-ceremony/CeremonyPerformance)
+    (:to :musubi-covenant-ceremony/CeremonyRecognition)
+    (:foreign-key :musubi-covenant-ceremony/entityId))
+
+  (relation :musubi-covenant-ceremony/ceremonyAnnouncedVia
+    (:from :musubi-covenant-ceremony/CeremonyPerformance)
+    (:to :musubi-covenant-ceremony/SocialPost)
+    (:foreign-key :musubi-covenant-ceremony/entityId))
+
+  (action :musubi-covenant-ceremony/perform-ceremony
+    (:target :musubi-covenant-ceremony/CeremonyPerformance)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create and record a new covenant ceremony performance, enforcing per-party consent and seasonal calendar eligibility."))
+
+  (action :musubi-covenant-ceremony/submit-attestation
+    (:target :musubi-covenant-ceremony/CeremonyAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a signed attestation (officiant, community witness, or performance) against an existing ceremony performance."))
+
+  (action :musubi-covenant-ceremony/conduct-silen-review
+    (:target :musubi-covenant-ceremony/SilenMusubiReview)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate or complete a governance review of a ceremony performance for charter compliance and attestation completeness."))
+
+  (action :musubi-covenant-ceremony/grant-recognition
+    (:target :musubi-covenant-ceremony/CeremonyRecognition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assign recognition status to a ceremony performance based on review outcomes and registry seed criteria."))
+
+  (action :musubi-covenant-ceremony/publish-social-announcement
+    (:target :musubi-covenant-ceremony/SocialPost)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition a social post through the state machine to published state for community-facing ceremony communication."))
+
+)
