@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-musubi-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiMusubi",
+  "ontologySha256": "6299137907abc3a5e8523fe8f026af96139a1a0f05d65b1d6c5502eb0cdff192",
+  "ontologyMetadataSha256": "5fe0c8cc05bb82f929e98015f85a701c25387f3067e21ea304801820f0e0ab65",
+  "sdkTreeSha256": "b8f9b029a1f605af167e7a6d3f2cd12f630104e8a328ecb5bea4d76e48099ab5",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "f222fc1e0bc1b6527fa1b14cfbb3b3219fc75391df76da169d6fa17395c39080"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "649375396e29898f5635c94ac8aa041e3309bb9b9e6828c38d3a2c465f1d8bd6"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "c82d106e64f408c1f0d4954ba097fdf29c5e893b898e437683226e761b0918d9"
+    },
+    {
+      "path": "sdk/ontology/actions/conductSilenReview.ts",
+      "sha256": "039a3404247c7c7a651f28bea514994d9778c45e20cb4046c37bfd607c59cc14"
+    },
+    {
+      "path": "sdk/ontology/actions/grantRecognition.ts",
+      "sha256": "f6718421b281d0ac44b0d9a2808484d3e4974a93272ca9050880fbfa0c0c562c"
+    },
+    {
+      "path": "sdk/ontology/actions/performCeremony.ts",
+      "sha256": "6bae06bf1fda73738be1ff659e3660aac9f71183a22cc1fa3b9064f3cc39ded9"
+    },
+    {
+      "path": "sdk/ontology/actions/publishSocialAnnouncement.ts",
+      "sha256": "23f984ec8ca9e76b11411919feb3f016c858b91febb198475eac297f9d7a4e08"
+    },
+    {
+      "path": "sdk/ontology/actions/submitAttestation.ts",
+      "sha256": "0a7b44047ab68f7d34c0f469e7a0788f6b07fdb10477d0675494b5d63211474c"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "3b380b671fc4d29e425664919f20edeb0176e01cdb8a170be9906961491c3fa1"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "b5056bc013cc6a1f1123eaf71146cea15f57a39345f4fdddf7c582cf70313165"
+    },
+    {
+      "path": "sdk/ontology/objects/CeremonyAttestation.ts",
+      "sha256": "8611f2cd9a98dd830c623c5d5ccd7da0e2591be9f3e46d87ba5fd82b29cbf8d6"
+    },
+    {
+      "path": "sdk/ontology/objects/CeremonyPerformance.ts",
+      "sha256": "c273d6ac05cf00efb70fa0ec1b3f15ed76c20a464b53361e07f1400b05871fdc"
+    },
+    {
+      "path": "sdk/ontology/objects/CeremonyRecognition.ts",
+      "sha256": "57d8dc45f6b684c505cfa912384aab7bb9fa4d6b68202f73e20cfef57093efae"
+    },
+    {
+      "path": "sdk/ontology/objects/SeasonalCeremonyCalendar.ts",
+      "sha256": "61f80b03777d3e5a4cc815702f8b2351dc4a7a0c5be7f988cbddedc22e648574"
+    },
+    {
+      "path": "sdk/ontology/objects/SilenMusubiReview.ts",
+      "sha256": "92f7e4ebe622ff5f9163e9e02f37be70bfdc7ac1fbc86353654b71e887a41aa7"
+    },
+    {
+      "path": "sdk/ontology/objects/SocialPost.ts",
+      "sha256": "e5f07c25133982e250409d03bded22707441e956baba842aa0f32e79e01f249f"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
