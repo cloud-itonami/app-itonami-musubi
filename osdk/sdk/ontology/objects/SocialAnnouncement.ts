@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CeremonyPerformance } from './CeremonyPerformance.js';
+import type { CeremonyRecognition } from './CeremonyRecognition.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,46 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SocialPost {
+export namespace SocialAnnouncement {
   export type PropertyKeys =
-    | 'contentHash'
+    | 'announcementType'
+    | 'canonicalTargetId'
+    | 'consentToken'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'postState'
+    | 'isArchived'
+    | 'ontologyVerificationState'
     | 'publishedAt'
-    | 'relatedCeremonyId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'visibilityScope';
+    | 'validationDigest';
 
   export interface Links {
-    readonly ceremonyPerformance: $SingleLinkAccessor<CeremonyPerformance>;
+    readonly recognition: $SingleLinkAccessor<CeremonyRecognition>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ContentHash'
+     *   display name: 'AnnouncementType'
      */
-    readonly contentHash: $PropType['string'] | undefined;
+    readonly announcementType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConsentToken'
+     */
+    readonly consentToken: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +88,15 @@ export namespace SocialPost {
     /**
      *   property status: active
      *
-     *   display name: 'PostState'
+     *   display name: 'IsArchived'
      */
-    readonly postState: $PropType['string'] | undefined;
+    readonly isArchived: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,9 +106,9 @@ export namespace SocialPost {
     /**
      *   property status: active
      *
-     *   display name: 'RelatedCeremonyId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly relatedCeremonyId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,44 +121,38 @@ export namespace SocialPost {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VisibilityScope'
-     */
-    readonly visibilityScope: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SocialPost, SocialPost.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<SocialAnnouncement, SocialAnnouncement.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SocialPost.Props = keyof SocialPost.Props,
-  > = $Osdk.Instance<SocialPost, OPTIONS, K>;
+    K extends keyof SocialAnnouncement.Props = keyof SocialAnnouncement.Props,
+  > = $Osdk.Instance<SocialAnnouncement, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SocialPost.Props = keyof SocialPost.Props,
+    K extends keyof SocialAnnouncement.Props = keyof SocialAnnouncement.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SocialPost extends $ObjectTypeDefinition {
+export interface SocialAnnouncement extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SocialPost';
+  apiName: 'SocialAnnouncement';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SocialPost.ObjectSet;
-    props: SocialPost.Props;
-    linksType: SocialPost.Links;
-    strictProps: SocialPost.StrictProps;
+    objectSet: SocialAnnouncement.ObjectSet;
+    props: SocialAnnouncement.Props;
+    linksType: SocialAnnouncement.Links;
+    strictProps: SocialAnnouncement.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'SocialPost';
-    description: 'A social communication artifact within the musubi substrate, managed via the social cell state machine for community-facing ceremony announcements.';
-    displayName: 'Social Post';
+    apiName: 'SocialAnnouncement';
+    description: 'A social post record for publicly announcing ceremony outcomes, governed by consent and egress policies.';
+    displayName: 'Social Announcement';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,13 +160,13 @@ export interface SocialPost extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      ceremonyPerformance: $ObjectMetadata.Link<CeremonyPerformance, false>;
+      recognition: $ObjectMetadata.Link<CeremonyRecognition, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +175,21 @@ export interface SocialPost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ContentHash'
+       *   display name: 'AnnouncementType'
        */
-      contentHash: $PropertyDef<'string', 'nullable', 'single'>;
+      announcementType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConsentToken'
+       */
+      consentToken: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +223,15 @@ export interface SocialPost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PostState'
+       *   display name: 'IsArchived'
        */
-      postState: $PropertyDef<'string', 'nullable', 'single'>;
+      isArchived: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +241,9 @@ export interface SocialPost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RelatedCeremonyId'
+       *   display name: 'RepositoryAnchorId'
        */
-      relatedCeremonyId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,14 +256,8 @@ export interface SocialPost extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VisibilityScope'
-       */
-      visibilityScope: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SocialPost';
+    rid: 'ri.SocialAnnouncement';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -239,13 +265,13 @@ export interface SocialPost extends $ObjectTypeDefinition {
   };
 }
 
-export const SocialPost = {
+export const SocialAnnouncement = {
   type: 'object',
-  apiName: 'SocialPost',
+  apiName: 'SocialAnnouncement',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SocialPost',
+    rid: 'ri.SocialAnnouncement',
   },
-} satisfies SocialPost & { internalDoNotUseMetadata: { rid: string } } as SocialPost;
+} satisfies SocialAnnouncement & { internalDoNotUseMetadata: { rid: string } } as SocialAnnouncement;

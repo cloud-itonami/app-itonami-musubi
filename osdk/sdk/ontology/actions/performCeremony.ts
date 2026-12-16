@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace performCeremony {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    actualDate: {
+      displayName: 'ActualDate';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     ceremonyCategory: {
       displayName: 'CeremonyCategory';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    consentObtained: {
-      displayName: 'ConsentObtained';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,23 +59,41 @@ export namespace performCeremony {
       nullable: false;
       type: 'string';
     };
-    officiatingActorDid: {
-      displayName: 'OfficiatingActorDid';
+    isConsentVerified: {
+      displayName: 'IsConsentVerified';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    officiantId: {
+      displayName: 'OfficiantId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    performanceTimestamp: {
-      displayName: 'PerformanceTimestamp';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    participantCount: {
+      displayName: 'ParticipantCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    scheduledDate: {
+      displayName: 'ScheduledDate';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    seasonalWindow: {
-      displayName: 'SeasonalWindow';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +110,14 @@ export namespace performCeremony {
   };
 
   /**
-   * Create and record a new covenant ceremony performance, enforcing per-party consent and seasonal calendar eligibility.
+   * Record a new ceremony performance event, verifying participant consent and scheduling against the seasonal calendar.
    */
   export interface Params {
-    readonly ceremonyCategory: ActionParam.PrimitiveType<'string'>;
+    readonly actualDate: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly consentObtained: ActionParam.PrimitiveType<'boolean'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ceremonyCategory: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +129,17 @@ export namespace performCeremony {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly officiatingActorDid?: ActionParam.PrimitiveType<'string'> | null;
+    readonly isConsentVerified?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly performanceTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly officiantId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly seasonalWindow?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly participantCount?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly scheduledDate: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace performCeremony {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create and record a new covenant ceremony performance, enforcing per-party consent and seasonal calendar eligibility.
+     * Record a new ceremony performance event, verifying participant consent and scheduling against the seasonal calendar.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: performCeremony.Params,
@@ -132,29 +164,33 @@ export namespace performCeremony {
 }
 
 /**
- * Create and record a new covenant ceremony performance, enforcing per-party consent and seasonal calendar eligibility.
+ * Record a new ceremony performance event, verifying participant consent and scheduling against the seasonal calendar.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} actualDate
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} ceremonyCategory
- * @param {ActionParam.PrimitiveType<"boolean">} consentObtained
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [officiatingActorDid]
- * @param {ActionParam.PrimitiveType<"timestamp">} performanceTimestamp
- * @param {ActionParam.PrimitiveType<"string">} [seasonalWindow]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isConsentVerified]
+ * @param {ActionParam.PrimitiveType<"string">} [officiantId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} [participantCount]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} scheduledDate
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface performCeremony extends ActionDefinition<performCeremony.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'performCeremony';
-    description: 'Create and record a new covenant ceremony performance, enforcing per-party consent and seasonal calendar eligibility.';
+    description: 'Record a new ceremony performance event, verifying participant consent and scheduling against the seasonal calendar.';
     displayName: 'Perform Ceremony';
     modifiedEntities: {
       CeremonyPerformance: {

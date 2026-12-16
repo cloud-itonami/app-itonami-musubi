@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CeremonyPerformance } from './CeremonyPerformance.js';
+import type { SocialAnnouncement } from './SocialAnnouncement.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,20 +18,24 @@ import type {
 
 export namespace CeremonyRecognition {
   export type PropertyKeys =
-    | 'active'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'recognitionBasis'
+    | 'isStateRecognized'
+    | 'ontologyVerificationState'
     | 'recognitionLevel'
+    | 'recognitionScore'
     | 'recognizedAt'
-    | 'registrySeed'
+    | 'repositoryAnchorId'
+    | 'reviewStatus'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly announcements: SocialAnnouncement.ObjectSet;
     readonly ceremonyPerformance: $SingleLinkAccessor<CeremonyPerformance>;
   }
 
@@ -38,9 +43,9 @@ export namespace CeremonyRecognition {
     /**
      *   property status: active
      *
-     *   display name: 'Active'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly active: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +79,15 @@ export namespace CeremonyRecognition {
     /**
      *   property status: active
      *
-     *   display name: 'RecognitionBasis'
+     *   display name: 'IsStateRecognized'
      */
-    readonly recognitionBasis: $PropType['string'] | undefined;
+    readonly isStateRecognized: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +97,27 @@ export namespace CeremonyRecognition {
     /**
      *   property status: active
      *
+     *   display name: 'RecognitionScore'
+     */
+    readonly recognitionScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RecognizedAt'
      */
     readonly recognizedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrySeed'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registrySeed: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewStatus'
+     */
+    readonly reviewStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +160,7 @@ export interface CeremonyRecognition extends $ObjectTypeDefinition {
     strictProps: CeremonyRecognition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CeremonyRecognition';
-    description: 'A registry entry tracking whether a ceremony performance has received recognition status within the musubi substrate (non-state-recognized).';
+    description: 'A recognition record for a completed ceremony, tracking internal covenant status without conferring state-recognized standing.';
     displayName: 'Ceremony Recognition';
     icon: {
       type: 'blueprint';
@@ -146,12 +169,13 @@ export interface CeremonyRecognition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      announcements: $ObjectMetadata.Link<SocialAnnouncement, true>;
       ceremonyPerformance: $ObjectMetadata.Link<CeremonyPerformance, false>;
     };
     pluralDisplayName: '';
@@ -161,9 +185,9 @@ export interface CeremonyRecognition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Active'
+       *   display name: 'CanonicalTargetId'
        */
-      active: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +221,15 @@ export interface CeremonyRecognition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RecognitionBasis'
+       *   display name: 'IsStateRecognized'
        */
-      recognitionBasis: $PropertyDef<'string', 'nullable', 'single'>;
+      isStateRecognized: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +239,27 @@ export interface CeremonyRecognition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'RecognitionScore'
+       */
+      recognitionScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RecognizedAt'
        */
       recognizedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrySeed'
+       *   display name: 'RepositoryAnchorId'
        */
-      registrySeed: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewStatus'
+       */
+      reviewStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

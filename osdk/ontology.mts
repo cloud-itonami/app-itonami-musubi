@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-musubi under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,21 +128,25 @@ export const objCeremonyPerformance = defineObject({
   apiName: "CeremonyPerformance",
   displayName: "Ceremony Performance",
   pluralDisplayName: "Ceremony Performances",
-  description: "A performed covenant ceremony instance within the Tamaki artificial organism, bound to per-party consent and chigiri/Council attestations.",
+  description: "A performed covenant ceremony event within the Tamaki artificial organism, bound to consent and chigiri attestation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     ceremonyCategory: str(),
-    performanceTimestamp: ts(),
-    consentObtained: bool(),
-    officiatingActorDid: str(),
-    seasonalWindow: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    scheduledDate: ts(),
+    actualDate: ts(),
+    officiantId: str(),
+    participantCount: int(),
+    isConsentVerified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,69 +156,22 @@ export const objCeremonyAttestation = defineObject({
   apiName: "CeremonyAttestation",
   displayName: "Ceremony Attestation",
   pluralDisplayName: "Ceremony Attestations",
-  description: "A signed attestation record (Lexicon-validated) for a ceremony performance, covering officiant, community witness, or performance attestation types.",
+  description: "A cryptographic attestation record binding ceremony performance to chigiri covenant and community witness verification.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     attestationType: str(),
-    signerDid: str(),
     signedAt: ts(),
-    lexiconVersion: str(),
-    verified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSeasonalCeremonyCalendar = defineObject({
-  apiName: "SeasonalCeremonyCalendar",
-  displayName: "Seasonal Ceremony Calendar",
-  pluralDisplayName: "Seasonal Ceremony Calendars",
-  description: "A seasonal calendar entry defining when and where covenant ceremonies may be scheduled within the Tamaki organism.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    seasonName: str(),
-    windowStart: ts(),
-    windowEnd: ts(),
-    eligibleCeremonies: str(),
-    capacityLimit: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSilenMusubiReview = defineObject({
-  apiName: "SilenMusubiReview",
-  displayName: "Silen Musubi Review",
-  pluralDisplayName: "Silen Musubi Reviews",
-  description: "A governance review record for a ceremony performance, evaluating charter compliance, consent integrity, and attestation completeness.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    reviewStatus: str(),
-    reviewerDid: str(),
-    reviewTimestamp: ts(),
-    charterCompliant: bool(),
-    findingsSummary: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isVerified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -180,7 +181,7 @@ export const objCeremonyRecognition = defineObject({
   apiName: "CeremonyRecognition",
   displayName: "Ceremony Recognition",
   pluralDisplayName: "Ceremony Recognitions",
-  description: "A registry entry tracking whether a ceremony performance has received recognition status within the musubi substrate (non-state-recognized).",
+  description: "A recognition record for a completed ceremony, tracking internal covenant status without conferring state-recognized standing.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -188,44 +189,103 @@ export const objCeremonyRecognition = defineObject({
     entityId: str(),
     recognitionLevel: str(),
     recognizedAt: ts(),
-    recognitionBasis: str(),
-    registrySeed: str(),
-    active: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isStateRecognized: bool(),
+    recognitionScore: dbl(),
+    reviewStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objSocialPost = defineObject({
-  apiName: "SocialPost",
-  displayName: "Social Post",
-  pluralDisplayName: "Social Posts",
-  description: "A social communication artifact within the musubi substrate, managed via the social cell state machine for community-facing ceremony announcements.",
+export const objSeasonalCeremonyCalendar = defineObject({
+  apiName: "SeasonalCeremonyCalendar",
+  displayName: "Seasonal Ceremony Calendar",
+  pluralDisplayName: "Seasonal Ceremony Calendars",
+  description: "A calendar entry mapping seasonal ceremony scheduling windows within the covenant ceremony substrate.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    postState: str(),
-    contentHash: str(),
-    publishedAt: ts(),
-    relatedCeremonyId: str(),
-    visibilityScope: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    seasonName: str(),
+    windowStart: ts(),
+    windowEnd: ts(),
+    maxCeremonies: int(),
+    isBookingOpen: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkCeremonyHasAttestations = defineLink({
-  apiName: "ceremonyHasAttestations",
+export const objSilenMusubiReview = defineObject({
+  apiName: "SilenMusubiReview",
+  displayName: "Silen Musubi Review",
+  pluralDisplayName: "Silen Musubi Reviews",
+  description: "A review record for silen (silent) musubi ceremonies requiring community witness attestation and consent-bound evaluation.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    reviewType: str(),
+    reviewerId: str(),
+    reviewDate: ts(),
+    findingsDigest: str(),
+    isApproved: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objSocialAnnouncement = defineObject({
+  apiName: "SocialAnnouncement",
+  displayName: "Social Announcement",
+  pluralDisplayName: "Social Announcements",
+  description: "A social post record for publicly announcing ceremony outcomes, governed by consent and egress policies.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    announcementType: str(),
+    publishedAt: ts(),
+    consentToken: str(),
+    isArchived: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkHasCeremonyAttestation = defineLink({
+  apiName: "hasCeremonyAttestation",
   one: {
     object: objCeremonyPerformance,
     metadata: {
@@ -247,54 +307,8 @@ export const linkCeremonyHasAttestations = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCeremonyScheduledIn = defineLink({
-  apiName: "ceremonyScheduledIn",
-  one: {
-    object: objCeremonyPerformance,
-    metadata: {
-      apiName: "ceremonies",
-      displayName: "ceremonies",
-      pluralDisplayName: "ceremonies",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objSeasonalCeremonyCalendar,
-    metadata: {
-      apiName: "seasonalWindow",
-      displayName: "seasonalWindow",
-      pluralDisplayName: "seasonalWindow",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkCeremonyReviewedBy = defineLink({
-  apiName: "ceremonyReviewedBy",
-  one: {
-    object: objCeremonyPerformance,
-    metadata: {
-      apiName: "reviews",
-      displayName: "reviews",
-      pluralDisplayName: "reviews",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objSilenMusubiReview,
-    metadata: {
-      apiName: "ceremonyPerformance",
-      displayName: "ceremonyPerformance",
-      pluralDisplayName: "ceremonyPerformance",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkCeremonyRecognizedAs = defineLink({
-  apiName: "ceremonyRecognizedAs",
+export const linkHasCeremonyRecognition = defineLink({
+  apiName: "hasCeremonyRecognition",
   one: {
     object: objCeremonyPerformance,
     metadata: {
@@ -316,19 +330,42 @@ export const linkCeremonyRecognizedAs = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCeremonyAnnouncedVia = defineLink({
-  apiName: "ceremonyAnnouncedVia",
+export const linkScheduledInCalendar = defineLink({
+  apiName: "scheduledInCalendar",
   one: {
     object: objCeremonyPerformance,
     metadata: {
-      apiName: "socialPosts",
-      displayName: "socialPosts",
-      pluralDisplayName: "socialPosts",
+      apiName: "ceremonies",
+      displayName: "ceremonies",
+      pluralDisplayName: "ceremonies",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objSocialPost,
+    object: objSeasonalCeremonyCalendar,
+    metadata: {
+      apiName: "calendarEntry",
+      displayName: "calendarEntry",
+      pluralDisplayName: "calendarEntry",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkReviewedUnder = defineLink({
+  apiName: "reviewedUnder",
+  one: {
+    object: objCeremonyPerformance,
+    metadata: {
+      apiName: "reviews",
+      displayName: "reviews",
+      pluralDisplayName: "reviews",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSilenMusubiReview,
     metadata: {
       apiName: "ceremonyPerformance",
       displayName: "ceremonyPerformance",
@@ -339,17 +376,86 @@ export const linkCeremonyAnnouncedVia = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkAnnouncedVia = defineLink({
+  apiName: "announcedVia",
+  one: {
+    object: objCeremonyRecognition,
+    metadata: {
+      apiName: "announcements",
+      displayName: "announcements",
+      pluralDisplayName: "announcements",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSocialAnnouncement,
+    metadata: {
+      apiName: "recognition",
+      displayName: "recognition",
+      pluralDisplayName: "recognition",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "musubiCovenantCeremonyToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "musubiCovenantCeremonyGovernedRecords",
+      displayName: "musubiCovenantCeremonyGovernedRecords",
+      pluralDisplayName: "musubiCovenantCeremonyGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCeremonyPerformance,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "musubiCovenantCeremonyToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "musubiCovenantCeremonyDomainItems",
+      displayName: "musubiCovenantCeremonyDomainItems",
+      pluralDisplayName: "musubiCovenantCeremonyDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCeremonyPerformance,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionPerformCeremony = defineCreateObjectAction({
   objectType: objCeremonyPerformance,
   apiName: "perform-ceremony",
   displayName: "Perform Ceremony",
-  description: "Create and record a new covenant ceremony performance, enforcing per-party consent and seasonal calendar eligibility.",
+  description: "Record a new ceremony performance event, verifying participant consent and scheduling against the seasonal calendar.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     ceremonyCategory: reqStr(),
-    performanceTimestamp: reqTs(),
-    consentObtained: reqBool(),
+    scheduledDate: reqTs(),
+    actualDate: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -362,32 +468,13 @@ export const actionSubmitAttestation = defineCreateObjectAction({
   objectType: objCeremonyAttestation,
   apiName: "submit-attestation",
   displayName: "Submit Attestation",
-  description: "Record a signed attestation (officiant, community witness, or performance) against an existing ceremony performance.",
+  description: "Submit a cryptographic attestation (officiant, communityWitness, or ceremonyPerformance) bound to a ceremony performance record.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     attestationType: reqStr(),
-    signerDid: reqStr(),
     signedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionConductSilenReview = defineCreateObjectAction({
-  objectType: objSilenMusubiReview,
-  apiName: "conduct-silen-review",
-  displayName: "Conduct Silen Review",
-  description: "Initiate or complete a governance review of a ceremony performance for charter compliance and attestation completeness.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    reviewStatus: reqStr(),
-    reviewerDid: reqStr(),
-    reviewTimestamp: reqTs(),
+    isVerified: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -400,13 +487,32 @@ export const actionGrantRecognition = defineCreateObjectAction({
   objectType: objCeremonyRecognition,
   apiName: "grant-recognition",
   displayName: "Grant Recognition",
-  description: "Assign recognition status to a ceremony performance based on review outcomes and registry seed criteria.",
+  description: "Grant internal covenant recognition to a completed ceremony performance, contingent on attestation completeness.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     recognitionLevel: reqStr(),
     recognizedAt: reqTs(),
-    recognitionBasis: reqStr(),
+    isStateRecognized: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionConductSilenReview = defineCreateObjectAction({
+  objectType: objSilenMusubiReview,
+  apiName: "conduct-silen-review",
+  displayName: "Conduct Silen Review",
+  description: "Initiate or complete a silen musubi review for a ceremony performance requiring silent community witness evaluation.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    reviewType: reqStr(),
+    reviewerId: reqStr(),
+    reviewDate: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -416,16 +522,16 @@ export const actionGrantRecognition = defineCreateObjectAction({
 });
 
 export const actionPublishSocialAnnouncement = defineCreateObjectAction({
-  objectType: objSocialPost,
+  objectType: objSocialAnnouncement,
   apiName: "publish-social-announcement",
   displayName: "Publish Social Announcement",
-  description: "Transition a social post through the state machine to published state for community-facing ceremony communication.",
+  description: "Publish a social announcement for a ceremony recognition, gated by consent token and egress policy checks.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    postState: reqStr(),
-    contentHash: reqStr(),
+    announcementType: reqStr(),
     publishedAt: reqTs(),
+    consentToken: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

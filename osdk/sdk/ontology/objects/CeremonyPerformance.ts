@@ -2,10 +2,11 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CeremonyAttestation } from './CeremonyAttestation.js';
+import type { CeremonyRecognition } from './CeremonyRecognition.js';
 import type { SeasonalCeremonyCalendar } from './SeasonalCeremonyCalendar.js';
 import type { SilenMusubiReview } from './SilenMusubiReview.js';
-import type { CeremonyRecognition } from './CeremonyRecognition.js';
-import type { SocialPost } from './SocialPost.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,40 +22,51 @@ import type {
 
 export namespace CeremonyPerformance {
   export type PropertyKeys =
+    | 'actualDate'
+    | 'canonicalTargetId'
     | 'ceremonyCategory'
-    | 'consentObtained'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'officiatingActorDid'
-    | 'performanceTimestamp'
-    | 'seasonalWindow'
+    | 'isConsentVerified'
+    | 'officiantId'
+    | 'ontologyVerificationState'
+    | 'participantCount'
+    | 'repositoryAnchorId'
+    | 'scheduledDate'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly attestations: CeremonyAttestation.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly ceremonies: SeasonalCeremonyCalendar.ObjectSet;
     readonly recognitions: CeremonyRecognition.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly reviews: SilenMusubiReview.ObjectSet;
-    readonly socialPosts: SocialPost.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CeremonyCategory'
+     *   display name: 'ActualDate'
      */
-    readonly ceremonyCategory: $PropType['string'] | undefined;
+    readonly actualDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConsentObtained'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly consentObtained: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CeremonyCategory'
+     */
+    readonly ceremonyCategory: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,21 +100,39 @@ export namespace CeremonyPerformance {
     /**
      *   property status: active
      *
-     *   display name: 'OfficiatingActorDid'
+     *   display name: 'IsConsentVerified'
      */
-    readonly officiatingActorDid: $PropType['string'] | undefined;
+    readonly isConsentVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PerformanceTimestamp'
+     *   display name: 'OfficiantId'
      */
-    readonly performanceTimestamp: $PropType['timestamp'] | undefined;
+    readonly officiantId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeasonalWindow'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly seasonalWindow: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ParticipantCount'
+     */
+    readonly participantCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ScheduledDate'
+     */
+    readonly scheduledDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -145,7 +175,7 @@ export interface CeremonyPerformance extends $ObjectTypeDefinition {
     strictProps: CeremonyPerformance.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CeremonyPerformance';
-    description: 'A performed covenant ceremony instance within the Tamaki artificial organism, bound to per-party consent and chigiri/Council attestations.';
+    description: 'A performed covenant ceremony event within the Tamaki artificial organism, bound to consent and chigiri attestation.';
     displayName: 'Ceremony Performance';
     icon: {
       type: 'blueprint';
@@ -154,17 +184,18 @@ export interface CeremonyPerformance extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       attestations: $ObjectMetadata.Link<CeremonyAttestation, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       ceremonies: $ObjectMetadata.Link<SeasonalCeremonyCalendar, true>;
       recognitions: $ObjectMetadata.Link<CeremonyRecognition, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       reviews: $ObjectMetadata.Link<SilenMusubiReview, true>;
-      socialPosts: $ObjectMetadata.Link<SocialPost, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -173,15 +204,21 @@ export interface CeremonyPerformance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CeremonyCategory'
+       *   display name: 'ActualDate'
        */
-      ceremonyCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      actualDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConsentObtained'
+       *   display name: 'CanonicalTargetId'
        */
-      consentObtained: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CeremonyCategory'
+       */
+      ceremonyCategory: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,21 +252,39 @@ export interface CeremonyPerformance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OfficiatingActorDid'
+       *   display name: 'IsConsentVerified'
        */
-      officiatingActorDid: $PropertyDef<'string', 'nullable', 'single'>;
+      isConsentVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PerformanceTimestamp'
+       *   display name: 'OfficiantId'
        */
-      performanceTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      officiantId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeasonalWindow'
+       *   display name: 'OntologyVerificationState'
        */
-      seasonalWindow: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ParticipantCount'
+       */
+      participantCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ScheduledDate'
+       */
+      scheduledDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
