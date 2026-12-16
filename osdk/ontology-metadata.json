@@ -2,7 +2,7 @@
   "actionTypes": {
     "conduct-silen-review": {
       "apiName": "conduct-silen-review",
-      "description": "Initiate or complete a governance review of a ceremony performance for charter compliance and attestation completeness.",
+      "description": "Initiate or complete a silen musubi review for a ceremony performance requiring silent community witness evaluation.",
       "displayName": "Conduct Silen Review",
       "operations": [
         {
@@ -11,12 +11,12 @@
         }
       ],
       "parameters": {
-        "charterCompliant": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CharterCompliant",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -74,12 +74,12 @@
             }
           }
         },
-        "findingsSummary": {
+        "findingsDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "FindingsSummary",
+          "displayName": "FindingsDigest",
           "required": false,
           "typeClasses": []
         },
@@ -118,30 +118,57 @@
             }
           }
         },
-        "reviewStatus": {
+        "isApproved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsApproved",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewStatus",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "reviewTimestamp": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ReviewTimestamp",
+          "displayName": "ReviewDate",
           "required": true,
           "typeClasses": []
         },
-        "reviewerDid": {
+        "reviewType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewerDid",
+          "displayName": "ReviewType",
+          "required": true,
+          "typeClasses": []
+        },
+        "reviewerId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewerId",
           "required": true,
           "typeClasses": []
         },
@@ -169,7 +196,7 @@
     },
     "grant-recognition": {
       "apiName": "grant-recognition",
-      "description": "Assign recognition status to a ceremony performance based on review outcomes and registry seed criteria.",
+      "description": "Grant internal covenant recognition to a completed ceremony performance, contingent on attestation completeness.",
       "displayName": "Grant Recognition",
       "operations": [
         {
@@ -178,12 +205,12 @@
         }
       ],
       "parameters": {
-        "active": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Active",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -276,13 +303,22 @@
             }
           }
         },
-        "recognitionBasis": {
+        "isStateRecognized": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsStateRecognized",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RecognitionBasis",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "recognitionLevel": {
@@ -294,6 +330,15 @@
           "required": true,
           "typeClasses": []
         },
+        "recognitionScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RecognitionScore",
+          "required": false,
+          "typeClasses": []
+        },
         "recognizedAt": {
           "dataType": {
             "type": "timestamp"
@@ -303,12 +348,21 @@
           "required": true,
           "typeClasses": []
         },
-        "registrySeed": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RegistrySeed",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewStatus",
           "required": false,
           "typeClasses": []
         },
@@ -336,7 +390,7 @@
     },
     "perform-ceremony": {
       "apiName": "perform-ceremony",
-      "description": "Create and record a new covenant ceremony performance, enforcing per-party consent and seasonal calendar eligibility.",
+      "description": "Record a new ceremony performance event, verifying participant consent and scheduling against the seasonal calendar.",
       "displayName": "Perform Ceremony",
       "operations": [
         {
@@ -345,21 +399,30 @@
         }
       ],
       "parameters": {
+        "actualDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ActualDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "ceremonyCategory": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "CeremonyCategory",
-          "required": true,
-          "typeClasses": []
-        },
-        "consentObtained": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "ConsentObtained",
           "required": true,
           "typeClasses": []
         },
@@ -452,31 +515,58 @@
             }
           }
         },
-        "officiatingActorDid": {
+        "isConsentVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsConsentVerified",
+          "required": false,
+          "typeClasses": []
+        },
+        "officiantId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OfficiatingActorDid",
+          "displayName": "OfficiantId",
           "required": false,
           "typeClasses": []
         },
-        "performanceTimestamp": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "participantCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ParticipantCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "scheduledDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "PerformanceTimestamp",
+          "displayName": "ScheduledDate",
           "required": true,
-          "typeClasses": []
-        },
-        "seasonalWindow": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SeasonalWindow",
-          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -503,21 +593,39 @@
     },
     "publish-social-announcement": {
       "apiName": "publish-social-announcement",
-      "description": "Transition a social post through the state machine to published state for community-facing ceremony communication.",
+      "description": "Publish a social announcement for a ceremony recognition, gated by consent token and egress policy checks.",
       "displayName": "Publish Social Announcement",
       "operations": [
         {
-          "objectTypeApiName": "SocialPost",
+          "objectTypeApiName": "SocialAnnouncement",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "contentHash": {
+        "announcementType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ContentHash",
+          "displayName": "AnnouncementType",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "consentToken": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConsentToken",
           "required": true,
           "typeClasses": []
         },
@@ -610,13 +718,22 @@
             }
           }
         },
-        "postState": {
+        "isArchived": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsArchived",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PostState",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "publishedAt": {
@@ -628,12 +745,12 @@
           "required": true,
           "typeClasses": []
         },
-        "relatedCeremonyId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RelatedCeremonyId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -654,15 +771,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "visibilityScope": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "VisibilityScope",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.publish-social-announcement",
@@ -670,7 +778,7 @@
     },
     "submit-attestation": {
       "apiName": "submit-attestation",
-      "description": "Record a signed attestation (officiant, community witness, or performance) against an existing ceremony performance.",
+      "description": "Submit a cryptographic attestation (officiant, communityWitness, or ceremonyPerformance) bound to a ceremony performance record.",
       "displayName": "Submit Attestation",
       "operations": [
         {
@@ -688,6 +796,15 @@
           "required": true,
           "typeClasses": []
         },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -777,12 +894,30 @@
             }
           }
         },
-        "lexiconVersion": {
+        "isVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsVerified",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LexiconVersion",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -792,15 +927,6 @@
           },
           "description": "",
           "displayName": "SignedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "signerDid": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SignerDid",
           "required": true,
           "typeClasses": []
         },
@@ -821,15 +947,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "verified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "Verified",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.submit-attestation",
@@ -838,117 +955,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-musubi under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CeremonyAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -961,7 +1070,7 @@
           "cardinality": "ONE",
           "displayName": "ceremonyPerformance",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CeremonyPerformance.ceremony-has-attestations.CeremonyAttestation",
+          "linkTypeRid": "ri.CeremonyPerformance.has-ceremony-attestation.CeremonyAttestation",
           "objectTypeApiName": "CeremonyPerformance",
           "status": "ACTIVE"
         }
@@ -970,7 +1079,7 @@
         "aliases": [],
         "apiName": "CeremonyAttestation",
         "datasources": [],
-        "description": "A signed attestation record (Lexicon-validated) for a ceremony performance, covering officiant, community witness, or performance attestation types.",
+        "description": "A cryptographic attestation record binding ceremony performance to chigiri covenant and community witness verification.",
         "displayName": "Ceremony Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -986,6 +1095,18 @@
             },
             "displayName": "AttestationType",
             "rid": "ri.CeremonyAttestation.attestationType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CeremonyAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1052,12 +1173,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lexiconVersion": {
+          "isVerified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsVerified",
+            "rid": "ri.CeremonyAttestation.isVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LexiconVersion",
-            "rid": "ri.CeremonyAttestation.lexiconVersion",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CeremonyAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CeremonyAttestation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1070,18 +1215,6 @@
             },
             "displayName": "SignedAt",
             "rid": "ri.CeremonyAttestation.signedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "signerDid": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SignerDid",
-            "rid": "ri.CeremonyAttestation.signerDid",
             "status": {
               "type": "active"
             },
@@ -1111,18 +1244,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "Verified",
-            "rid": "ri.CeremonyAttestation.verified",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.CeremonyAttestation",
@@ -1134,7 +1255,7 @@
     "CeremonyPerformance": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1146,15 +1267,23 @@
           "apiName": "attestations",
           "cardinality": "MANY",
           "displayName": "attestations",
-          "linkTypeRid": "ri.CeremonyPerformance.ceremony-has-attestations.CeremonyAttestation",
+          "linkTypeRid": "ri.CeremonyPerformance.has-ceremony-attestation.CeremonyAttestation",
           "objectTypeApiName": "CeremonyAttestation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "recognitions",
+          "cardinality": "MANY",
+          "displayName": "recognitions",
+          "linkTypeRid": "ri.CeremonyPerformance.has-ceremony-recognition.CeremonyRecognition",
+          "objectTypeApiName": "CeremonyRecognition",
           "status": "ACTIVE"
         },
         {
           "apiName": "ceremonies",
           "cardinality": "MANY",
           "displayName": "ceremonies",
-          "linkTypeRid": "ri.CeremonyPerformance.ceremony-scheduled-in.SeasonalCeremonyCalendar",
+          "linkTypeRid": "ri.CeremonyPerformance.scheduled-in-calendar.SeasonalCeremonyCalendar",
           "objectTypeApiName": "SeasonalCeremonyCalendar",
           "status": "ACTIVE"
         },
@@ -1162,24 +1291,26 @@
           "apiName": "reviews",
           "cardinality": "MANY",
           "displayName": "reviews",
-          "linkTypeRid": "ri.CeremonyPerformance.ceremony-reviewed-by.SilenMusubiReview",
+          "linkTypeRid": "ri.CeremonyPerformance.reviewed-under.SilenMusubiReview",
           "objectTypeApiName": "SilenMusubiReview",
           "status": "ACTIVE"
         },
         {
-          "apiName": "recognitions",
-          "cardinality": "MANY",
-          "displayName": "recognitions",
-          "linkTypeRid": "ri.CeremonyPerformance.ceremony-recognized-as.CeremonyRecognition",
-          "objectTypeApiName": "CeremonyRecognition",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.musubi-covenant-ceremony-to-repository-anchor.CeremonyPerformance",
+          "objectTypeApiName": "gov.RepositoryAnchor",
           "status": "ACTIVE"
         },
         {
-          "apiName": "socialPosts",
-          "cardinality": "MANY",
-          "displayName": "socialPosts",
-          "linkTypeRid": "ri.CeremonyPerformance.ceremony-announced-via.SocialPost",
-          "objectTypeApiName": "SocialPost",
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.musubi-covenant-ceremony-to-canonical-parent.CeremonyPerformance",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1187,7 +1318,7 @@
         "aliases": [],
         "apiName": "CeremonyPerformance",
         "datasources": [],
-        "description": "A performed covenant ceremony instance within the Tamaki artificial organism, bound to per-party consent and chigiri/Council attestations.",
+        "description": "A performed covenant ceremony event within the Tamaki artificial organism, bound to consent and chigiri attestation.",
         "displayName": "Ceremony Performance",
         "icon": {
           "color": "#2D72D2",
@@ -1197,24 +1328,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "ceremonyCategory": {
+          "actualDate": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "CeremonyCategory",
-            "rid": "ri.CeremonyPerformance.ceremonyCategory",
+            "displayName": "ActualDate",
+            "rid": "ri.CeremonyPerformance.actualDate",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "consentObtained": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "ConsentObtained",
-            "rid": "ri.CeremonyPerformance.consentObtained",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CeremonyPerformance.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ceremonyCategory": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CeremonyCategory",
+            "rid": "ri.CeremonyPerformance.ceremonyCategory",
             "status": {
               "type": "active"
             },
@@ -1281,36 +1424,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "officiatingActorDid": {
+          "isConsentVerified": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "OfficiatingActorDid",
-            "rid": "ri.CeremonyPerformance.officiatingActorDid",
+            "displayName": "IsConsentVerified",
+            "rid": "ri.CeremonyPerformance.isConsentVerified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "performanceTimestamp": {
+          "officiantId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OfficiantId",
+            "rid": "ri.CeremonyPerformance.officiantId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CeremonyPerformance.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "participantCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ParticipantCount",
+            "rid": "ri.CeremonyPerformance.participantCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CeremonyPerformance.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scheduledDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "PerformanceTimestamp",
-            "rid": "ri.CeremonyPerformance.performanceTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "seasonalWindow": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SeasonalWindow",
-            "rid": "ri.CeremonyPerformance.seasonalWindow",
+            "displayName": "ScheduledDate",
+            "rid": "ri.CeremonyPerformance.scheduledDate",
             "status": {
               "type": "active"
             },
@@ -1351,7 +1530,7 @@
     "CeremonyRecognition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1364,8 +1543,16 @@
           "cardinality": "ONE",
           "displayName": "ceremonyPerformance",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CeremonyPerformance.ceremony-recognized-as.CeremonyRecognition",
+          "linkTypeRid": "ri.CeremonyPerformance.has-ceremony-recognition.CeremonyRecognition",
           "objectTypeApiName": "CeremonyPerformance",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "announcements",
+          "cardinality": "MANY",
+          "displayName": "announcements",
+          "linkTypeRid": "ri.CeremonyRecognition.announced-via.SocialAnnouncement",
+          "objectTypeApiName": "SocialAnnouncement",
           "status": "ACTIVE"
         }
       ],
@@ -1373,7 +1560,7 @@
         "aliases": [],
         "apiName": "CeremonyRecognition",
         "datasources": [],
-        "description": "A registry entry tracking whether a ceremony performance has received recognition status within the musubi substrate (non-state-recognized).",
+        "description": "A recognition record for a completed ceremony, tracking internal covenant status without conferring state-recognized standing.",
         "displayName": "Ceremony Recognition",
         "icon": {
           "color": "#2D72D2",
@@ -1383,12 +1570,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "active": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "Active",
-            "rid": "ri.CeremonyRecognition.active",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CeremonyRecognition.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1455,12 +1642,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recognitionBasis": {
+          "isStateRecognized": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsStateRecognized",
+            "rid": "ri.CeremonyRecognition.isStateRecognized",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RecognitionBasis",
-            "rid": "ri.CeremonyRecognition.recognitionBasis",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CeremonyRecognition.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1479,6 +1678,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "recognitionScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RecognitionScore",
+            "rid": "ri.CeremonyRecognition.recognitionScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "recognizedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1491,12 +1702,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registrySeed": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegistrySeed",
-            "rid": "ri.CeremonyRecognition.registrySeed",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CeremonyRecognition.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewStatus",
+            "rid": "ri.CeremonyRecognition.reviewStatus",
             "status": {
               "type": "active"
             },
@@ -1537,7 +1760,7 @@
     "SeasonalCeremonyCalendar": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1546,11 +1769,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "seasonalWindow",
+          "apiName": "calendarEntry",
           "cardinality": "ONE",
-          "displayName": "seasonalWindow",
+          "displayName": "calendarEntry",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CeremonyPerformance.ceremony-scheduled-in.SeasonalCeremonyCalendar",
+          "linkTypeRid": "ri.CeremonyPerformance.scheduled-in-calendar.SeasonalCeremonyCalendar",
           "objectTypeApiName": "CeremonyPerformance",
           "status": "ACTIVE"
         }
@@ -1559,7 +1782,7 @@
         "aliases": [],
         "apiName": "SeasonalCeremonyCalendar",
         "datasources": [],
-        "description": "A seasonal calendar entry defining when and where covenant ceremonies may be scheduled within the Tamaki organism.",
+        "description": "A calendar entry mapping seasonal ceremony scheduling windows within the covenant ceremony substrate.",
         "displayName": "Seasonal Ceremony Calendar",
         "icon": {
           "color": "#2D72D2",
@@ -1569,12 +1792,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "capacityLimit": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "CapacityLimit",
-            "rid": "ri.SeasonalCeremonyCalendar.capacityLimit",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SeasonalCeremonyCalendar.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1599,18 +1822,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.SeasonalCeremonyCalendar.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "eligibleCeremonies": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EligibleCeremonies",
-            "rid": "ri.SeasonalCeremonyCalendar.eligibleCeremonies",
             "status": {
               "type": "active"
             },
@@ -1647,6 +1858,54 @@
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.SeasonalCeremonyCalendar.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isBookingOpen": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsBookingOpen",
+            "rid": "ri.SeasonalCeremonyCalendar.isBookingOpen",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "maxCeremonies": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "MaxCeremonies",
+            "rid": "ri.SeasonalCeremonyCalendar.maxCeremonies",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SeasonalCeremonyCalendar.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SeasonalCeremonyCalendar.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1723,7 +1982,7 @@
     "SilenMusubiReview": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1736,7 +1995,7 @@
           "cardinality": "ONE",
           "displayName": "ceremonyPerformance",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CeremonyPerformance.ceremony-reviewed-by.SilenMusubiReview",
+          "linkTypeRid": "ri.CeremonyPerformance.reviewed-under.SilenMusubiReview",
           "objectTypeApiName": "CeremonyPerformance",
           "status": "ACTIVE"
         }
@@ -1745,7 +2004,7 @@
         "aliases": [],
         "apiName": "SilenMusubiReview",
         "datasources": [],
-        "description": "A governance review record for a ceremony performance, evaluating charter compliance, consent integrity, and attestation completeness.",
+        "description": "A review record for silen (silent) musubi ceremonies requiring community witness attestation and consent-bound evaluation.",
         "displayName": "Silen Musubi Review",
         "icon": {
           "color": "#2D72D2",
@@ -1755,12 +2014,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "charterCompliant": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "CharterCompliant",
-            "rid": "ri.SilenMusubiReview.charterCompliant",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SilenMusubiReview.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1815,12 +2074,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "findingsSummary": {
+          "findingsDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FindingsSummary",
-            "rid": "ri.SilenMusubiReview.findingsSummary",
+            "displayName": "FindingsDigest",
+            "rid": "ri.SilenMusubiReview.findingsDigest",
             "status": {
               "type": "active"
             },
@@ -1839,36 +2098,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewStatus": {
+          "isApproved": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "ReviewStatus",
-            "rid": "ri.SilenMusubiReview.reviewStatus",
+            "displayName": "IsApproved",
+            "rid": "ri.SilenMusubiReview.isApproved",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewTimestamp": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SilenMusubiReview.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SilenMusubiReview.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ReviewTimestamp",
-            "rid": "ri.SilenMusubiReview.reviewTimestamp",
+            "displayName": "ReviewDate",
+            "rid": "ri.SilenMusubiReview.reviewDate",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewerDid": {
+          "reviewType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewerDid",
-            "rid": "ri.SilenMusubiReview.reviewerDid",
+            "displayName": "ReviewType",
+            "rid": "ri.SilenMusubiReview.reviewType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewerId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewerId",
+            "rid": "ri.SilenMusubiReview.reviewerId",
             "status": {
               "type": "active"
             },
@@ -1906,10 +2201,10 @@
       },
       "sharedPropertyTypeMapping": {}
     },
-    "SocialPost": {
+    "SocialAnnouncement": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1918,21 +2213,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "ceremonyPerformance",
+          "apiName": "recognition",
           "cardinality": "ONE",
-          "displayName": "ceremonyPerformance",
+          "displayName": "recognition",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CeremonyPerformance.ceremony-announced-via.SocialPost",
-          "objectTypeApiName": "CeremonyPerformance",
+          "linkTypeRid": "ri.CeremonyRecognition.announced-via.SocialAnnouncement",
+          "objectTypeApiName": "CeremonyRecognition",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "SocialPost",
+        "apiName": "SocialAnnouncement",
         "datasources": [],
-        "description": "A social communication artifact within the musubi substrate, managed via the social cell state machine for community-facing ceremony announcements.",
-        "displayName": "Social Post",
+        "description": "A social post record for publicly announcing ceremony outcomes, governed by consent and egress policies.",
+        "displayName": "Social Announcement",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1941,12 +2236,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "contentHash": {
+          "announcementType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContentHash",
-            "rid": "ri.SocialPost.contentHash",
+            "displayName": "AnnouncementType",
+            "rid": "ri.SocialAnnouncement.announcementType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SocialAnnouncement.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "consentToken": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConsentToken",
+            "rid": "ri.SocialAnnouncement.consentToken",
             "status": {
               "type": "active"
             },
@@ -1958,7 +2277,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.SocialPost.createdAt",
+            "rid": "ri.SocialAnnouncement.createdAt",
             "status": {
               "type": "active"
             },
@@ -1970,7 +2289,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.SocialPost.egressPermitted",
+            "rid": "ri.SocialAnnouncement.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1982,7 +2301,7 @@
               "type": "string"
             },
             "displayName": "EntityId",
-            "rid": "ri.SocialPost.entityId",
+            "rid": "ri.SocialAnnouncement.entityId",
             "status": {
               "type": "active"
             },
@@ -1994,7 +2313,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.SocialPost.executionMode",
+            "rid": "ri.SocialAnnouncement.executionMode",
             "status": {
               "type": "active"
             },
@@ -2006,19 +2325,31 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.SocialPost.governanceStatus",
+            "rid": "ri.SocialAnnouncement.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "postState": {
+          "isArchived": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsArchived",
+            "rid": "ri.SocialAnnouncement.isArchived",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PostState",
-            "rid": "ri.SocialPost.postState",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SocialAnnouncement.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2030,19 +2361,19 @@
               "type": "timestamp"
             },
             "displayName": "PublishedAt",
-            "rid": "ri.SocialPost.publishedAt",
+            "rid": "ri.SocialAnnouncement.publishedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "relatedCeremonyId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RelatedCeremonyId",
-            "rid": "ri.SocialPost.relatedCeremonyId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SocialAnnouncement.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2054,7 +2385,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.SocialPost.updatedAt",
+            "rid": "ri.SocialAnnouncement.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2066,19 +2397,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.SocialPost.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "visibilityScope": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "VisibilityScope",
-            "rid": "ri.SocialPost.visibilityScope",
+            "rid": "ri.SocialAnnouncement.validationDigest",
             "status": {
               "type": "active"
             },
@@ -2086,59 +2405,181 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.SocialPost",
+        "rid": "ri.SocialAnnouncement",
         "status": "ACTIVE",
         "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "musubiCovenantCeremonyGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "musubiCovenantCeremonyGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.musubi-covenant-ceremony-to-repository-anchor.CeremonyPerformance",
+          "objectTypeApiName": "CeremonyPerformance",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "musubiCovenantCeremonyDomainItems",
+          "cardinality": "MANY",
+          "displayName": "musubiCovenantCeremonyDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.musubi-covenant-ceremony-to-canonical-parent.CeremonyPerformance",
+          "objectTypeApiName": "CeremonyPerformance",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiMusubi",
-    "description": "Non-profit religious-corp covenant ceremony performance substrate governing six ceremony categories with consent-bound attestation chains and seasonal scheduling.",
+    "description": "Non-profit religious-corp covenant ceremony performance substrate governing six ceremony categories with consent-bound attestation, recognition, and social announcement workflows.",
     "displayName": "Musubi Covenant Ceremony Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-musubi-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

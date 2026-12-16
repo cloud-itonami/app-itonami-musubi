@@ -11,8 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishSocialAnnouncement {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    contentHash: {
-      displayName: 'ContentHash';
+    announcementType: {
+      displayName: 'AnnouncementType';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    consentToken: {
+      displayName: 'ConsentToken';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,10 +59,16 @@ export namespace publishSocialAnnouncement {
       nullable: false;
       type: 'string';
     };
-    postState: {
-      displayName: 'PostState';
+    isArchived: {
+      displayName: 'IsArchived';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     publishedAt: {
@@ -59,8 +77,8 @@ export namespace publishSocialAnnouncement {
       nullable: false;
       type: 'timestamp';
     };
-    relatedCeremonyId: {
-      displayName: 'RelatedCeremonyId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -77,19 +95,17 @@ export namespace publishSocialAnnouncement {
       nullable: false;
       type: 'string';
     };
-    visibilityScope: {
-      displayName: 'VisibilityScope';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
   };
 
   /**
-   * Transition a social post through the state machine to published state for community-facing ceremony communication.
+   * Publish a social announcement for a ceremony recognition, gated by consent token and egress policy checks.
    */
   export interface Params {
-    readonly contentHash: ActionParam.PrimitiveType<'string'>;
+    readonly announcementType: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly consentToken: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,23 +117,23 @@ export namespace publishSocialAnnouncement {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly postState: ActionParam.PrimitiveType<'string'>;
+    readonly isArchived?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly publishedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly relatedCeremonyId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly visibilityScope?: ActionParam.PrimitiveType<'string'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Transition a social post through the state machine to published state for community-facing ceremony communication.
+     * Publish a social announcement for a ceremony recognition, gated by consent token and egress policy checks.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishSocialAnnouncement.Params,
@@ -132,32 +148,34 @@ export namespace publishSocialAnnouncement {
 }
 
 /**
- * Transition a social post through the state machine to published state for community-facing ceremony communication.
+ * Publish a social announcement for a ceremony recognition, gated by consent token and egress policy checks.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} contentHash
+ * @param {ActionParam.PrimitiveType<"string">} announcementType
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} consentToken
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} postState
+ * @param {ActionParam.PrimitiveType<"boolean">} [isArchived]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} publishedAt
- * @param {ActionParam.PrimitiveType<"string">} [relatedCeremonyId]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} [visibilityScope]
  */
 export interface publishSocialAnnouncement extends ActionDefinition<publishSocialAnnouncement.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishSocialAnnouncement';
-    description: 'Transition a social post through the state machine to published state for community-facing ceremony communication.';
+    description: 'Publish a social announcement for a ceremony recognition, gated by consent token and egress policy checks.';
     displayName: 'Publish Social Announcement';
     modifiedEntities: {
-      SocialPost: {
+      SocialAnnouncement: {
         created: true;
         modified: false;
       };

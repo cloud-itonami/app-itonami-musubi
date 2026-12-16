@@ -17,16 +17,19 @@ import type {
 
 export namespace SilenMusubiReview {
   export type PropertyKeys =
-    | 'charterCompliant'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'findingsSummary'
+    | 'findingsDigest'
     | 'governanceStatus'
-    | 'reviewerDid'
-    | 'reviewStatus'
-    | 'reviewTimestamp'
+    | 'isApproved'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'reviewDate'
+    | 'reviewerId'
+    | 'reviewType'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -38,9 +41,9 @@ export namespace SilenMusubiReview {
     /**
      *   property status: active
      *
-     *   display name: 'CharterCompliant'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly charterCompliant: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,9 +71,9 @@ export namespace SilenMusubiReview {
     /**
      *   property status: active
      *
-     *   display name: 'FindingsSummary'
+     *   display name: 'FindingsDigest'
      */
-    readonly findingsSummary: $PropType['string'] | undefined;
+    readonly findingsDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +83,39 @@ export namespace SilenMusubiReview {
     /**
      *   property status: active
      *
-     *   display name: 'ReviewerDid'
+     *   display name: 'IsApproved'
      */
-    readonly reviewerDid: $PropType['string'] | undefined;
+    readonly isApproved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewStatus'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reviewStatus: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reviewTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewDate'
+     */
+    readonly reviewDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewerId'
+     */
+    readonly reviewerId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewType'
+     */
+    readonly reviewType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface SilenMusubiReview extends $ObjectTypeDefinition {
     strictProps: SilenMusubiReview.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SilenMusubiReview';
-    description: 'A governance review record for a ceremony performance, evaluating charter compliance, consent integrity, and attestation completeness.';
+    description: 'A review record for silen (silent) musubi ceremonies requiring community witness attestation and consent-bound evaluation.';
     displayName: 'Silen Musubi Review';
     icon: {
       type: 'blueprint';
@@ -146,10 +167,10 @@ export interface SilenMusubiReview extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       ceremonyPerformance: $ObjectMetadata.Link<CeremonyPerformance, false>;
@@ -161,9 +182,9 @@ export interface SilenMusubiReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CharterCompliant'
+       *   display name: 'CanonicalTargetId'
        */
-      charterCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,9 +212,9 @@ export interface SilenMusubiReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FindingsSummary'
+       *   display name: 'FindingsDigest'
        */
-      findingsSummary: $PropertyDef<'string', 'nullable', 'single'>;
+      findingsDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +224,39 @@ export interface SilenMusubiReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReviewerDid'
+       *   display name: 'IsApproved'
        */
-      reviewerDid: $PropertyDef<'string', 'nullable', 'single'>;
+      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewStatus'
+       *   display name: 'OntologyVerificationState'
        */
-      reviewStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      reviewTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewDate'
+       */
+      reviewDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewerId'
+       */
+      reviewerId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewType'
+       */
+      reviewType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

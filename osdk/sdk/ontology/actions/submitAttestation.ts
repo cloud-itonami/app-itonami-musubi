@@ -17,6 +17,12 @@ export namespace submitAttestation {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,8 +53,20 @@ export namespace submitAttestation {
       nullable: false;
       type: 'string';
     };
-    lexiconVersion: {
-      displayName: 'LexiconVersion';
+    isVerified: {
+      displayName: 'IsVerified';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -58,12 +76,6 @@ export namespace submitAttestation {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    signerDid: {
-      displayName: 'SignerDid';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,19 +89,15 @@ export namespace submitAttestation {
       nullable: false;
       type: 'string';
     };
-    verified: {
-      displayName: 'Verified';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
   };
 
   /**
-   * Record a signed attestation (officiant, community witness, or performance) against an existing ceremony performance.
+   * Submit a cryptographic attestation (officiant, communityWitness, or ceremonyPerformance) bound to a ceremony performance record.
    */
   export interface Params {
     readonly attestationType: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,23 +109,23 @@ export namespace submitAttestation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lexiconVersion?: ActionParam.PrimitiveType<'string'> | null;
+    readonly isVerified: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly signedAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly signerDid: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly verified?: ActionParam.PrimitiveType<'boolean'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a signed attestation (officiant, community witness, or performance) against an existing ceremony performance.
+     * Submit a cryptographic attestation (officiant, communityWitness, or ceremonyPerformance) bound to a ceremony performance record.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitAttestation.Params,
@@ -132,29 +140,30 @@ export namespace submitAttestation {
 }
 
 /**
- * Record a signed attestation (officiant, community witness, or performance) against an existing ceremony performance.
+ * Submit a cryptographic attestation (officiant, communityWitness, or ceremonyPerformance) bound to a ceremony performance record.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} attestationType
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [lexiconVersion]
+ * @param {ActionParam.PrimitiveType<"boolean">} isVerified
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} signedAt
- * @param {ActionParam.PrimitiveType<"string">} signerDid
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"boolean">} [verified]
  */
 export interface submitAttestation extends ActionDefinition<submitAttestation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitAttestation';
-    description: 'Record a signed attestation (officiant, community witness, or performance) against an existing ceremony performance.';
+    description: 'Submit a cryptographic attestation (officiant, communityWitness, or ceremonyPerformance) bound to a ceremony performance record.';
     displayName: 'Submit Attestation';
     modifiedEntities: {
       CeremonyAttestation: {

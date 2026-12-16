@@ -18,17 +18,18 @@ import type {
 export namespace CeremonyAttestation {
   export type PropertyKeys =
     | 'attestationType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lexiconVersion'
+    | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'signedAt'
-    | 'signerDid'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'verified';
+    | 'validationDigest';
 
   export interface Links {
     readonly ceremonyPerformance: $SingleLinkAccessor<CeremonyPerformance>;
@@ -41,6 +42,12 @@ export namespace CeremonyAttestation {
      *   display name: 'AttestationType'
      */
     readonly attestationType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,21 +81,27 @@ export namespace CeremonyAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'LexiconVersion'
+     *   display name: 'IsVerified'
      */
-    readonly lexiconVersion: $PropType['string'] | undefined;
+    readonly isVerified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SignedAt'
      */
     readonly signedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SignerDid'
-     */
-    readonly signerDid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,12 +114,6 @@ export namespace CeremonyAttestation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Verified'
-     */
-    readonly verified: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +144,7 @@ export interface CeremonyAttestation extends $ObjectTypeDefinition {
     strictProps: CeremonyAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CeremonyAttestation';
-    description: 'A signed attestation record (Lexicon-validated) for a ceremony performance, covering officiant, community witness, or performance attestation types.';
+    description: 'A cryptographic attestation record binding ceremony performance to chigiri covenant and community witness verification.';
     displayName: 'Ceremony Attestation';
     icon: {
       type: 'blueprint';
@@ -146,10 +153,10 @@ export interface CeremonyAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       ceremonyPerformance: $ObjectMetadata.Link<CeremonyPerformance, false>;
@@ -164,6 +171,12 @@ export interface CeremonyAttestation extends $ObjectTypeDefinition {
        *   display name: 'AttestationType'
        */
       attestationType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,21 +210,27 @@ export interface CeremonyAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LexiconVersion'
+       *   display name: 'IsVerified'
        */
-      lexiconVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SignedAt'
        */
       signedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SignerDid'
-       */
-      signerDid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,12 +243,6 @@ export interface CeremonyAttestation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Verified'
-       */
-      verified: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.CeremonyAttestation';
     status: 'ACTIVE';

@@ -17,13 +17,16 @@ import type {
 
 export namespace SeasonalCeremonyCalendar {
   export type PropertyKeys =
-    | 'capacityLimit'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'eligibleCeremonies'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isBookingOpen'
+    | 'maxCeremonies'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'seasonName'
     | 'updatedAt'
     | 'validationDigest'
@@ -31,16 +34,16 @@ export namespace SeasonalCeremonyCalendar {
     | 'windowStart';
 
   export interface Links {
-    readonly seasonalWindow: $SingleLinkAccessor<CeremonyPerformance>;
+    readonly calendarEntry: $SingleLinkAccessor<CeremonyPerformance>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapacityLimit'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capacityLimit: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,12 +56,6 @@ export namespace SeasonalCeremonyCalendar {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EligibleCeremonies'
-     */
-    readonly eligibleCeremonies: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,6 +74,30 @@ export namespace SeasonalCeremonyCalendar {
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsBookingOpen'
+     */
+    readonly isBookingOpen: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MaxCeremonies'
+     */
+    readonly maxCeremonies: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface SeasonalCeremonyCalendar extends $ObjectTypeDefinition {
     strictProps: SeasonalCeremonyCalendar.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SeasonalCeremonyCalendar';
-    description: 'A seasonal calendar entry defining when and where covenant ceremonies may be scheduled within the Tamaki organism.';
+    description: 'A calendar entry mapping seasonal ceremony scheduling windows within the covenant ceremony substrate.';
     displayName: 'Seasonal Ceremony Calendar';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface SeasonalCeremonyCalendar extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      seasonalWindow: $ObjectMetadata.Link<CeremonyPerformance, false>;
+      calendarEntry: $ObjectMetadata.Link<CeremonyPerformance, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +182,9 @@ export interface SeasonalCeremonyCalendar extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CapacityLimit'
+       *   display name: 'CanonicalTargetId'
        */
-      capacityLimit: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,12 +197,6 @@ export interface SeasonalCeremonyCalendar extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EligibleCeremonies'
-       */
-      eligibleCeremonies: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,6 +215,30 @@ export interface SeasonalCeremonyCalendar extends $ObjectTypeDefinition {
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsBookingOpen'
+       */
+      isBookingOpen: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MaxCeremonies'
+       */
+      maxCeremonies: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
